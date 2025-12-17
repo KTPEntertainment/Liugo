@@ -2,7 +2,7 @@
 
 人工言語「リウ語」の学習用Webアプリ。
 
-🔗 https://（URL）
+🔗 https://teorunyo.github.io/Liugo/
 
 ## Version
 v0.2
