@@ -16,9 +16,10 @@ body {
     background-color: #e1e6eb;
     display: flex;             /* フレックスコンテナにする */
     justify-content: center;   /* 横方向中央 */
-    align-items: center;       /* 縦方向中央 */
-    height: 100vh;             /* 画面全体の高さを確保 */
+    align-items: flex-start;   /* 上部から表示（中央寄せをやめて上部が途切れないように） */
+    min-height: 100vh;         /* 画面全体の高さを最低限確保、コンテンツが長い場合は自動で伸ばす */
     margin: 0;                 /* デフォルトの余白を消す */
+    padding-top: 20px;         /* 上部に少しスペースを追加 */
 }
 
 .game-container {
@@ -194,3 +195,19 @@ h1 {
     color: #777;
     opacity: 0.85;
 }
+
+.spoiler {
+    background-color: rgb(200, 200, 200);
+    color: rgb(200, 200, 200);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s, color 0.3s;
+    border-radius: 4px; /* 角を少し丸く */
+    padding: 2px 4px; /* 少しパディングを追加して見やすく */
+}
+
+.spoiler.revealed {
+    background-color: transparent;
+    color: inherit;
+}
+

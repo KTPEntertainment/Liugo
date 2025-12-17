@@ -5,52 +5,64 @@ const questions = [
         // 正しいリウ語の翻訳の単語リスト。この順序が正解。
         correctRiu: ["Ine", "byow", "una"],
         // 選択肢として提示する単語リスト。正解の単語と、混ぜるためのダミー単語を含める。
-        wordBank: ["Ine", "byow", "una"]
+        wordBank: ["Ine", "byow", "una"],
+        //ここににヒントを追加する。
+        hint: "君=una 私=ine 必要だ・必要である=byow"
     },
     {
         japanese: "② 彼は大きい家を持っています。",
         correctRiu: ["Tee", "molis", "denal", "hom"],
-        wordBank: ["molis", "Tee", "denal", "hom"]
+        wordBank: ["molis", "Tee", "denal", "hom"],
+        hint: "彼=tee 持っている=molis 家=hom 大きな=denal"
     },
     {
         japanese: "③ 彼は大きい家を持っていません (否定文)",
         correctRiu: ["Tee", "nu", "molis", "denal", "hom"],
-        wordBank: ["molis", "Tee", "denal", "hom", "nu"]
+        wordBank: ["molis", "Tee", "denal", "hom", "nu"],
+        hint: "彼=tee 否定辞=nu 持っている=molis 家=hom 大きな=denal"
     },
     {
         japanese: "④ 君は私が必要ですか？(疑問文)",
-        correctRiu: ["Una", "byow", "ine", "nii"],
-        wordBank: ["Una", "byow", "ine", "nii"]
+        correctRiu: ["Una", "byow", "inu", "nii"],
+        wordBank: ["Una", "byow", "inu", "nii"],
+        hint: "君=una 私(英語のmeと同じ)=inu 必要だ・必要である=byow 疑問辞=nii"
     },
     {
         japanese: "⑤ 誰が大きい家を持っているのですか？(疑問詞)",
         correctRiu: ["Wisi", "molis", "denal", "hom", "nii"],
-        wordBank: ["molis", "Wisi", "denal", "hom", "nii"]
+        wordBank: ["molis", "Wisi", "denal", "hom", "nii"],
+        hint: "誰=wisi 持っている=molis 家=hom 大きな=denal 疑問辞=nii ※wsisiは疑問詞なので文頭にきます♡"
     },
     {
         japanese: "⑥ あなたはどこにいるのですか？(疑問詞)",
         correctRiu: ["Una", "razi", "wiba", "nii"],
-        wordBank: ["Una", "razi", "wiba", "nii"]
+        wordBank: ["Una", "razi", "wiba", "nii"],
+        hint: "あなた=una 居る・存在する=razi どこ=wiba 疑問辞=nii"
+
     },
     {
         japanese: "⑦ 私は大きい家を持っていました。(過去,進行形)",
         correctRiu: ["Ine", "zio", "molis", "denal", "hom"],
-        wordBank: ["Ine","molis", "zio", "denal", "hom"]
+        wordBank: ["Ine","molis", "zio", "denal", "hom"],
+        hint: "私=ine 持っている=molis 家=hom 大きな=denal 過去コピュラ(~は~でった)=zio"
     },
     {
         japanese: "⑧ ここに来てください！(命令形)",
         correctRiu: ["Cuge", "kam", "noiba"],
-        wordBank: ["Cuge", "kam", "noiba"]
+        wordBank: ["Cuge", "kam", "noiba"],
+        hint : "来る=kam ここ=noiba ~してください=cuge"
     },
     {
         japanese: "⑨ 彼の家は大きいです。",
         correctRiu: ["Tes", "hom", "zie", "denal"],
-        wordBank: ["Tes", "hom", "zie", "denal"]
+        wordBank: ["Tes", "hom", "zie", "denal"],
+        hint: "彼の=tes 家=hom ~は~である=zie 大きな=denal"
     },
     {
         japanese: "⑩ 私は大きい家と小さい家を持ってます。",
         correctRiu: ["Ine", "molis", "denal", "hom", "lu", "smol", "hom"],
-        wordBank: ["Ine", "molis", "denal", "hom", "lu", "smol", "hom"]
+        wordBank: ["Ine", "molis", "denal", "hom", "lu", "smol", "hom"],
+        hint: "私=ine 持っている=molis 家=hom 大きな=denal と=lu 小さい=smol"
     },
 
     // ここにさらに問題を追加できます。
@@ -237,7 +249,16 @@ function checkTranslation() {
         playSound(soundIncorrect); // 不正解音を鳴らす
 
         feedbackEl.className = 'feedback incorrect';
-        feedbackEl.innerHTML = `<strong>不正解です！❌</strong><br>もう一度並び替えてみましょう。`;
+        const currentHint = questions[currentQuestionIndex].hint;
+        feedbackEl.innerHTML = `<strong>不正解です！❌</strong><br>もう一度並び替えてみましょう。<br>ヒント: <span class="spoiler">${currentHint}</span>`;
+
+        // Spoilerのクリックイベントを追加
+        const spoilerEl = feedbackEl.querySelector('.spoiler');
+        if (spoilerEl) {
+            spoilerEl.addEventListener('click', () => {
+                spoilerEl.classList.toggle('revealed');
+            });
+        }
     }
 }
 
