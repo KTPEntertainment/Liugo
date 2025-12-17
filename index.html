@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>リウ語 - 翻訳チャレンジ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="parent">
+        <div class="game-container">
+            <h1>リウ語 翻訳チャレンジ</h1>
+        
+            <div class="prompt-box">
+                <p>以下の文をリウ語に翻訳してください：</p>
+                <div id="japanese-sentence" class="japanese-sentence-text"></div>
+            </div>
+
+            <div class="translation-area" id="translation-area">
+                <span class="placeholder">ここに単語をドラッグ＆ドロップしてください</span>
+            </div>
+
+            <div class="word-selection-area">
+                <p>利用可能な単語：</p>
+               <div id="word-bank" class="word-bank">
+                </div>
+            </div>
+        
+            <button id="check-button" disabled>確認</button>
+
+            <div id="feedback" class="feedback"></div>
+
+        <button id="next-button" style="display: none;">次の問題へ</button>
+
+         </div>
+    </div>
+    <footer class="footer">
+        <h1>
+            本日は "リウ語通訳チャレンジ" へお越しいただきありがとうございました。<br>
+        </h1>
+        <p>
+          <a href="https://zpdic.ziphil.com/dictionary/liu" target="_blank">リウ語辞書↗︎</a>では、お探しのリウ語の単語を見つけることができます。</p>
+        <p>
+          <a href="https://teorun.notion.site/12560667741e802abc87e5967ad6c90e?source=copy_link" target="_blank">フォントダウンロードページ↗︎</a>からリウ語のフォントを得ることができます。 </p>
+        <h3>
+            当サイトで使用した素材・技術
+        </h3>
+        <p>
+        - Fonts: Arial and JetBrains Mono <br>
+        - UI Sound Effects: Freesound (CC0)<br>
+        - AI Tools: Gemini , ChatGPT , GitHub Copilot
+        </p>
+
+        <p>
+        Created by TeoRunYo
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

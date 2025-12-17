@@ -1,0 +1,196 @@
+:root {
+    --duo-green: #58cc02;
+    --duo-blue: #1cb0f6;
+    --duo-light-gray: #e5e5e5;
+    --duo-dark-gray: #3c3c3c;
+    --duo-red: #ff4747;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    background-color: #e1e6eb;
+}
+
+.parent {
+    background-color: #e1e6eb;
+    display: flex;             /* フレックスコンテナにする */
+    justify-content: center;   /* 横方向中央 */
+    align-items: center;       /* 縦方向中央 */
+    height: 100vh;             /* 画面全体の高さを確保 */
+    margin: 0;                 /* デフォルトの余白を消す */
+}
+
+.game-container {
+    background-color: #e1e6eb;
+    padding: 30px; /* そのまま */
+    border-radius: 12px;
+    box-shadow:
+        -20px -20px 30px rgba(255, 255, 255, 1),
+        20px 20px 60px rgba(0, 0, 0, 0.3);
+    
+    width: 100%;       /* 少し小さく */
+    max-width: 600px; /* 元は500px */
+    text-align: center;
+    margin: 0 auto;   /* 中央寄せ */
+}
+
+h1 {
+    color: var(--duo-dark-gray);
+    margin-bottom: 30px;
+}
+
+/* --- 課題文の表示エリア --- */
+.prompt-box {
+    background-color: #fffefe;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.prompt-box p {
+    margin: 0 0 10px 0;
+    font-size: 0.9em;
+    color: var(--duo-dark-gray);
+}
+
+.japanese-sentence-text {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #333;
+}
+
+/* --- 翻訳文を組み立てるエリア (ドロップゾーン) --- */
+.translation-area {
+    min-height: 80px;
+    border-bottom: 4px solid;
+    border-bottom-color:#040404;
+    margin-bottom: 25px;
+    padding: 10px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center; /* 中央寄せ */
+}
+
+.placeholder {
+    color: #aaa;
+    font-style: italic;
+    font-size: 1.1em;
+}
+
+.word-selection-area {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 50px;
+    background-color: #e1e6eb;
+    padding: 10px 0;
+}
+
+/* --- 単語ボタンのスタイル --- */
+.word-token {
+    background-color: white;
+    border: 2px solid var(--duo-light-gray);
+    color: var(--duo-dark-gray);
+    padding: 8px 15px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.1s, border-color 0.1s;
+    user-select: none; /* テキスト選択を防止 */
+    font-size: 1.1em;
+}
+
+.word-token:hover:not(.disabled) {
+    background-color: #e8e8e8;
+    border-color: #ccc;
+}
+
+/* ドロップゾーンに入った単語のスタイル */
+.translation-area .word-token {
+    border-color: var(--duo-blue);
+    background-color: #f1f7ff;
+    margin-right: 5px; /* 単語間のスペース */
+    margin-bottom: 5px;
+}
+
+/* --- ボタンのスタイル --- */
+#check-button, #next-button {
+    width: 100%;
+    padding: 15px 0;
+    font-size: 1.2em;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 15px;
+}
+
+#check-button {
+    background-color: var(--duo-green);
+    color: white;
+    opacity: 0.6; /* 無効時は薄く */
+}
+
+#check-button:not([disabled]) {
+    opacity: 1; /* 有効時は濃く */
+    background-color: var(--duo-green);
+}
+
+#check-button:not([disabled]):hover {
+    background-color: #4db801;
+}
+
+#check-button[disabled] {
+    cursor: not-allowed;
+}
+
+#next-button {
+    background-color: var(--duo-blue);
+    color: white;
+    margin-top: 10px;
+}
+
+#next-button:hover {
+    background-color: #179edc;
+}
+
+/* --- フィードバックメッセージ --- */
+.feedback {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: left;
+    display: none;
+}
+
+.feedback.correct {
+    background-color: #eeffee; /* 薄い緑 */
+    color: var(--duo-green);
+    border-left: 5px solid var(--duo-green);
+    
+}
+
+.feedback.incorrect {
+    background-color: #ffe0e0; /* 薄い赤 */
+    color: var(--duo-red);
+    border-left: 5px solid var(--duo-red);
+}
+
+.footer {
+    font-family: "JetBrains Mono", monospace;
+    padding-left: 30px;
+    padding-bottom: 30px;
+    font-size: 12px;
+    color: #777;
+    opacity: 0.85;
+}
